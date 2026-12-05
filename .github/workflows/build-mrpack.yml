@@ -1,0 +1,58 @@
+name: Build Fabric 26.2 performance pack
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "fabric-26.2-performance-pack/**"
+      - ".github/workflows/build-mrpack.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build .mrpack from Modrinth API
+        working-directory: fabric-26.2-performance-pack
+        run: python build_performance_pack.py
+
+      - name: Sanity-check the pack
+        working-directory: fabric-26.2-performance-pack
+        run: |
+          python - <<'EOF'
+          import json, zipfile
+          z = zipfile.ZipFile("Fabric 26.2 Performance Pack.mrpack")
+          idx = json.loads(z.read("modrinth.index.json"))
+          assert idx["dependencies"]["minecraft"] == "26.2"
+          for f in idx["files"]:
+              assert len(f["hashes"]["sha1"]) == 40, f["path"]
+              assert len(f["hashes"]["sha512"]) == 128, f["path"]
+              assert f["downloads"][0].startswith("https://cdn.modrinth.com/"), f["path"]
+          print(len(idx["files"]), "files OK")
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-26.2-performance-pack
+          path: fabric-26.2-performance-pack/*.mrpack
+
+      - name: Publish to a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: fabric-26.2-performance-pack
+        run: |
+          TAG="performance-pack-latest"
+          FILE="Fabric 26.2 Performance Pack.mrpack"
+          gh release create "$TAG" "$FILE" \
+            --title "Fabric 26.2 Performance Pack" \
+            --notes "Performance mods only (Sodium, Lithium, Krypton, FerriteCore, ScalableLux, ImmediatelyFast, Entity Culling, Dynamic FPS). Import into Modrinth App or Prism Launcher." \
+            --target "$GITHUB_SHA" \
+          || gh release upload "$TAG" "$FILE" --clobber
