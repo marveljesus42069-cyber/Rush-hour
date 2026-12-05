@@ -53,6 +53,6 @@ jobs:
           FILE="Fabric 26.2 Performance Pack.mrpack"
           gh release create "$TAG" "$FILE" \
             --title "Fabric 26.2 Performance Pack" \
-            --notes "Performance mods only (Sodium, Lithium, Krypton, FerriteCore, ScalableLux, ImmediatelyFast, Entity Culling, Dynamic FPS). Import into Modrinth App or Prism Launcher." \
+            --notes "Performance mods only (Sodium, Lithium, Krypton, FerriteCore, ScalableLux, ImmediatelyFast, Entity Culling, Dynamic FPS, BadOptimizations, MoreCulling). Import into Modrinth App or Prism Launcher." \
             --target "$GITHUB_SHA" \
           || gh release upload "$TAG" "$FILE" --clobber

@@ -3,7 +3,8 @@
 Performance mods only, no cheats or hacked clients. Minecraft 26.2, Fabric loader 0.20.1.
 
 Included: Fabric API, Sodium, Sodium Extra, Reese's Sodium Options, Lithium, Krypton,
-FerriteCore, ScalableLux, ImmediatelyFast, Entity Culling, Dynamic FPS.
+FerriteCore, ScalableLux, ImmediatelyFast, Entity Culling, Dynamic FPS, BadOptimizations,
+MoreCulling (plus Cloth Config, which MoreCulling needs).
 
 ## Get the .mrpack
 - Download `Fabric 26.2 Performance Pack.mrpack` from the Releases page, or

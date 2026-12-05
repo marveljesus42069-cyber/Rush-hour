@@ -31,6 +31,9 @@ MODS = [
     ("ImmediatelyFast 1.16.5",    "pMWERcSu", "required",    "unsupported"),
     ("Entity Culling 1.12.2",     "M8qoBSI5", "required",    "unsupported"),
     ("Dynamic FPS 3.11.9",        "pC2JjFw1", "required",    "unsupported"),
+    ("BadOptimizations 3.0.1",    "J0NMnnFn", "required",    "unsupported"),
+    ("Cloth Config 26.2.155",     "Nv3xnWXd", "required",    "optional"),
+    ("MoreCulling 1.8.2",         "Qc7V2eKG", "required",    "unsupported"),
 ]
 
 HEADERS = {"User-Agent": "fabric-26.2-performance-pack-builder/1.0"}
